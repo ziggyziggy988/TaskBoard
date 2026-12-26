@@ -1,0 +1,44 @@
+{
+  "name": "task-board",
+  "version": "1.0.0",
+  "description": "简洁的桌面任务板：托盘常驻、快捷键呼出，管理任务与预计完成时间",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder",
+    "gen-icon": "node scripts/generate-icon.js"
+  },
+  "build": {
+    "appId": "com.ziggy.taskboard",
+    "productName": "TaskBoard",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  },
+  "author": "ziggy",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  }
+}

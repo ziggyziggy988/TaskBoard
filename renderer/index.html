@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'">
+  <title>任务板</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <header id="titlebar">
+      <div id="title-drag"><span id="title">任务板</span></div>
+      <button id="btn-min" title="最小化到托盘">—</button>
+    </header>
+
+    <section id="view-list" class="view">
+      <ul id="task-list"></ul>
+      <div id="empty" class="empty">暂无任务，在下方添加一个吧</div>
+      <button id="btn-history" title="查看已完成任务">历史记录</button>
+      <div class="addbar">
+        <input id="new-title" type="text" placeholder="添加任务…">
+        <input id="new-date" type="date">
+        <button id="btn-add" title="添加">＋</button>
+      </div>
+    </section>
+
+    <section id="view-detail" class="view hidden">
+      <div class="detail-head">
+        <button id="btn-back" title="返回">←</button>
+        <div class="detail-title-wrap">
+          <input id="detail-title" type="text" placeholder="任务名">
+          <input id="detail-date" type="date">
+        </div>
+      </div>
+      <div class="view-scroll">
+        <h3>子任务</h3>
+        <ul id="subtask-list"></ul>
+        <div class="sub-add">
+          <input id="sub-new" type="text" placeholder="添加子任务…">
+          <button id="btn-sub-add" title="添加子任务">＋</button>
+        </div>
+        <h3>备注</h3>
+        <textarea id="detail-notes" placeholder="写下备注…"></textarea>
+      </div>
+    </section>
+
+    <section id="view-history" class="view hidden">
+      <div class="history-head">
+        <button id="btn-history-back" title="返回">←</button>
+        <span>历史记录</span>
+      </div>
+      <div class="view-scroll">
+        <ul id="history-list"></ul>
+        <div id="history-empty" class="empty">暂无已完成任务</div>
+      </div>
+    </section>
+  </div>
+  <script src="renderer.js"></script>
+</body>
+</html>
